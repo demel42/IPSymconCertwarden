@@ -1,5 +1,9 @@
 # Versions-Historie
 
+- 1.3.1 @ 29.11.2026 17:43
+  - update submodule CommonStubs
+    - Fix: _GetArrayElem()_ liefert den Default, wenn die Daten kein Array sind
+
 - 1.3 @ 29.11.2026 09:50
   - Neu: der Webserver erhält zusätzlich die Intermediate-Zertifikate (CertificateAuthority); das Zertifikat selbst bleibt unverändert die Fullchain
   - Neu: Prüfung des heruntergeladenen Zertifikats (PEM-Format, Zertifikatskette)

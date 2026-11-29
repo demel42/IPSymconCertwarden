@@ -374,21 +374,64 @@ class Certwarden extends IPSModule
             return;
         }
 
+        /* Certwarden liefert hier ein Fullchain-Zertifikat */
         $certificate = $this->download_certificate();
         if ($certificate === false) {
+            $this->SendDebug(__FUNCTION__, 'unable to download certificate', 0);
             $this->AddModuleActivity('unable to download certificate', 0);
             return;
         }
+
+        $certificates = preg_split('/(?=-----BEGIN CERTIFICATE-----)/', trim($certificate), -1, PREG_SPLIT_NO_EMPTY);
+        if (empty($certificates)) {
+            $this->SendDebug(__FUNCTION__, 'certificate download contained no PEM certificates', 0);
+            $this->AddModuleActivity('certificate download contained no PEM certificates', 0);
+            return;
+        }
+        $previous = null;
+        foreach ($certificates as $index => $pem) {
+            $pem = trim($pem) . "\n";
+            if (preg_match('/\A-----BEGIN CERTIFICATE-----\s+[A-Za-z0-9+\/=\s]+-----END CERTIFICATE-----\s*\z/', $pem) !== 1) {
+                $this->SendDebug(__FUNCTION__, 'certificate download contained invalid PEM data', 0);
+                $this->AddModuleActivity('certificate download contained invalid PEM data', 0);
+                return;
+            }
+            $parsed = @openssl_x509_read($pem);
+            if ($parsed === false) {
+                $this->SendDebug(__FUNCTION__, 'certificate download contained an invalid certificate', 0);
+                $this->AddModuleActivity('certificate download contained an invalid certificate', 0);
+                return;
+            }
+            if ($previous !== null) {
+                $issuerKey = openssl_pkey_get_public($parsed);
+                if ($issuerKey === false || openssl_x509_verify($previous, $issuerKey) !== 1) {
+                    $this->SendDebug(__FUNCTION__, 'downloaded issuer does not sign the preceding certificate', 0);
+                    $this->AddModuleActivity('downloaded issuer does not sign the preceding certificate', 0);
+                    return;
+                }
+            }
+            $previous = $parsed;
+            $certificates[$index] = $pem;
+        }
+        $leafCertificate = array_shift($certificates);
+        $certificateAuthority = implode('', $certificates);
+
         $privateKey = $this->download_privatekey();
         if ($privateKey === false) {
+            $this->SendDebug(__FUNCTION__, 'unable to download private key', 0);
             $this->AddModuleActivity('unable to download private key', 0);
             return;
         }
 
-        $cert_parsed = openssl_x509_parse($certificate, false);
+        $cert_parsed = openssl_x509_parse($leafCertificate, false);
+        if ($cert_parsed === false) {
+            $this->SendDebug(__FUNCTION__, 'unable to parse server certificate', 0);
+            $this->AddModuleActivity('unable to parse server certificate', 0);
+            return;
+        }
         $this->SendDebug(__FUNCTION__, 'certificate=' . print_r($cert_parsed, true), 0);
 
-        $check = openssl_x509_check_private_key($certificate, $privateKey);
+        $check = openssl_x509_check_private_key($leafCertificate, $privateKey);
         if ($check == false) {
             $this->SendDebug(__FUNCTION__, 'certificate and private key don\'t match', 0);
             $this->AddModuleActivity('certificate and private key don\'t match', 0);
@@ -419,23 +462,33 @@ class Certwarden extends IPSModule
 
         $this->UpdateWebServerStatus();
 
-        $certificate_b64 = base64_encode($certificate);
-        $privateKey_b64 = base64_encode($privateKey);
-
         $webserver_instID = $this->ReadPropertyInteger('webserver_instID');
         if (IPS_InstanceExists($webserver_instID) == false) {
             $this->SendDebug(__FUNCTION__, 'webserver instance is not given/valid', 0);
             return;
         }
 
-        if (IPS_GetProperty($webserver_instID, 'Certificate') != $certificate_b64 || IPS_GetProperty($webserver_instID, 'PrivateKey') != $privateKey_b64) {
-            IPS_SetProperty($webserver_instID, 'Certificate', $certificate_b64);
-            IPS_SetProperty($webserver_instID, 'PrivateKey', $privateKey_b64);
+        $settings = [
+            'Certificate'          => base64_encode($certificate),
+            'CertificateAuthority' => base64_encode($certificateAuthority),
+            'PrivateKey'           => base64_encode($privateKey),
+        ];
+
+        $certificateChanged = false;
+        foreach ($settings as $property => $value) {
+            if ((string) IPS_GetProperty($webserver_instID, $property) !== $value) {
+                $certificateChanged = true;
+            }
+        }
+        if ($certificateChanged) {
+            foreach ($settings as $property => $value) {
+                IPS_SetProperty($webserver_instID, $property, $value);
+            }
             IPS_ApplyChanges($webserver_instID);
-            $certificateChanged = true;
+            $this->SendDebug(__FUNCTION__, 'certificate updated, valid until ' . $validTo_time_s, 0);
             $this->AddModuleActivity('certificate updated, valid until ' . $validTo_time_s, 0);
         } else {
-            $certificateChanged = false;
+            $this->SendDebug(__FUNCTION__, 'certificate is unchanged', 0);
             $this->AddModuleActivity('certificate is unchanged', 0);
         }
 

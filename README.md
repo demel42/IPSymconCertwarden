@@ -84,20 +84,21 @@ Dem Script werden zusätzliche Variablen in der üblichen Struktur *_IPS* überg
 | instanceID                | integer  | Instanz-ID der Certwarden-Instanz |
 | validFrom                 | integer  | Zertifikat-Gültigkeit ab |
 | validTo                   | integer  | Zertifikat-Gültigkeit bis |
-| certificateChanged        | boolean  | Zertifikat wurde geändert, sonѕt ist das nur ein Durchlauf ohne Änderung |
+| certificateChanged        | boolean  | Zertifikat wurde geändert, sonst ist das nur ein Durchlauf ohne Änderung |
 
 
 
 | Bezeichnung               | Beschreibung |
 | :------------------------ | :----------- |
 | Aktualisieren             | Zertifikat holen und ggfs. aktualisieren |
+| Information               | u. a. _Geheimnisse im Debug anzeigen_: API-Keys erscheinen im Debug normalerweise maskiert (`***`), der private Schlüssel nur mit seiner Länge; hiermit für eine wählbare Dauer im Klartext |
 
-#### Væriablen
+#### Variablen
 
 | Bezeichnung               | Beschreibung |
 | :------------------------ | :----------- |
 | Zertifikat gültig bis     | Ende der Gültigkeit des Zertifikats |
-| Webserver-Status          | Instanz-Status des Weⅺservers. Hieran kann man gut erkennen, ob der Webserver einen Neustart erfordert (Wert *201*) |
+| Webserver-Status          | Instanz-Status des Webservers. Hieran kann man gut erkennen, ob der Webserver einen Neustart erfordert (Wert *201*) |
 
 
 ### Variablenprofile

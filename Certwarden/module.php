@@ -347,7 +347,7 @@ class Certwarden extends IPSModule
             ],
         ];
 
-        $formActions[] = $this->GetInformationFormAction();
+        $formActions[] = $this->GetInformationFormAction(true);
         $formActions[] = $this->GetReferencesFormAction();
         $formActions[] = $this->GetModuleActivityFormAction();
 
@@ -570,7 +570,7 @@ class Certwarden extends IPSModule
         ];
 
         $this->SendDebug(__FUNCTION__, 'http: url=' . $url . ', mode=GET', 0);
-        $this->SendDebug(__FUNCTION__, '  header=' . print_r($header, true), 0);
+        $this->SendDebug(__FUNCTION__, '  header=' . $this->MaskSecrets($header, [$apikey]), 0);
 
         $time_start = microtime(true);
 
@@ -587,7 +587,11 @@ class Certwarden extends IPSModule
 
         $duration = round(microtime(true) - $time_start, 2);
         $this->SendDebug(__FUNCTION__, ' => errno=' . $cerrno . ', httpcode=' . $httpcode . ', duration=' . $duration . 's', 0);
-        $this->SendDebug(__FUNCTION__, '    response=' . $response, 0);
+        if (strpos((string) $response, 'PRIVATE KEY') !== false && $this->GetUnmaskSecretsUntil() == 0) {
+            $this->SendDebug(__FUNCTION__, '    response=(private key, ' . strlen((string) $response) . ' bytes)', 0);
+        } else {
+            $this->SendDebug(__FUNCTION__, '    response=' . $response, 0);
+        }
 
         $statuscode = 0;
         $err = '';

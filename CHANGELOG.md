@@ -1,5 +1,13 @@
 # Versions-Historie
 
+- 1.4 @ 07.12.2026 10:54
+  - Änderung: API-Keys werden im Debug maskiert, der private Schlüssel nur noch mit seiner Länge ausgegeben; im Panel „Information“ lassen sie sich für eine begrenzte Zeit einblenden
+  - Fix: Schreibfehler in der Dokumentation
+  - update submodule CommonStubs
+    - MaskSecrets(), optional unmaskierte Ausgabe im Panel „Information“
+    - GetOAuthState(), CheckOAuthState(), ClearOAuthState(), UnregisterOAuth()
+    - Fix UnregisterHook()
+
 - 1.3.1 @ 29.11.2026 17:43
   - interne Änderungen
     - GitHub-Action (Style-Check) entfernt

@@ -43,10 +43,10 @@ class Certwarden extends IPSModule
 
         $this->RegisterPropertyString('update_time', '{"hour":0,"minute":0,"second":0}');
 
+        $this->RegisterPresentationProperty();
+
         $this->RegisterAttributeString('UpdateInfo', json_encode([]));
         $this->RegisterAttributeString('ModuleStats', json_encode([]));
-
-        $this->InstallVarProfiles(false);
 
         $this->RegisterTimer('UpdateCertificate', 0, 'IPS_RequestAction(' . $this->InstanceID . ', "UpdateCertificate", "");');
 
@@ -132,6 +132,11 @@ class Certwarden extends IPSModule
     {
         parent::ApplyChanges();
 
+        // Variablenprofile nur ohne Darstellungen anlegen; vorhandene bleiben erhalten
+        if ($this->UsePresentation() == false) {
+            $this->InstallVarProfiles(false);
+        }
+
         $propertyNames = ['webserver_instID'];
         $this->MaintainReferences($propertyNames);
 
@@ -165,8 +170,8 @@ class Certwarden extends IPSModule
         }
 
         $vpos = 1;
-        $this->MaintainVariable('ValidUntil', $this->Translate('Certificate valid until'), VARIABLETYPE_INTEGER, '~UnixTimestamp', $vpos++, true);
-        $this->MaintainVariable('WebServerStatus', $this->Translate('Webserver status'), VARIABLETYPE_INTEGER, 'Certwarden.WebserverStatus', $vpos++, true);
+        $this->CommonMaintainVariable('ValidUntil', $this->Translate('Certificate valid until'), VARIABLETYPE_INTEGER, '~UnixTimestamp', $vpos++, true, false);
+        $this->CommonMaintainVariable('WebServerStatus', $this->Translate('Webserver status'), VARIABLETYPE_INTEGER, 'Certwarden.WebserverStatus', $vpos++, true, false);
 
         $module_disable = $this->ReadPropertyBoolean('module_disable');
         if ($module_disable) {
@@ -315,6 +320,10 @@ class Certwarden extends IPSModule
             'caption' => 'Time for updating the certificate',
         ];
 
+        $formElements[] = $this->GetPresentationFormItem();
+
+        $formElements = array_merge($formElements, $this->GetLoggingDebugFormElements(true));
+
         return $formElements;
     }
 
@@ -325,7 +334,7 @@ class Certwarden extends IPSModule
         if ($this->GetStatus() == self::$IS_UPDATEUNCOMPLETED) {
             $formActions[] = $this->GetCompleteUpdateFormAction();
 
-            $formActions[] = $this->GetInformationFormAction();
+            $formActions[] = $this->GetInformationFormItem();
             $formActions[] = $this->GetReferencesFormAction();
             $formActions[] = $this->GetModuleActivityFormAction();
 
@@ -344,10 +353,10 @@ class Certwarden extends IPSModule
             'expanded'  => false,
             'items'     => [
                 $this->GetInstallVarProfilesFormItem(),
+                $this->GetInformationFormItem(),
             ],
         ];
 
-        $formActions[] = $this->GetInformationFormAction(true);
         $formActions[] = $this->GetReferencesFormAction();
         $formActions[] = $this->GetModuleActivityFormAction();
 

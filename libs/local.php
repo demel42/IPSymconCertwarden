@@ -41,20 +41,63 @@ trait CertwardenLocalLib
         return $class;
     }
 
+    // Definition der Variablenprofile des Moduls (auch Grundlage der Darstellungen)
+    private function ModuleVarProfile(string $ident)
+    {
+        switch ($ident) {
+            case 'Certwarden.WebserverStatus':
+                $def = [
+                    'varType'      => VARIABLETYPE_INTEGER,
+                    'suffix'       => '',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 1,
+                    'icon'         => '',
+                    'associations' => [
+                        ['Wert' => IS_CREATING, 'Name' => $this->Translate('creating'), 'Farbe' => -1],
+                        ['Wert' => IS_ACTIVE, 'Name' => $this->Translate('active'), 'Farbe' => -1],
+                        ['Wert' => IS_DELETING, 'Name' => $this->Translate('deleting'), 'Farbe' => -1],
+                        ['Wert' => IS_INACTIVE, 'Name' => $this->Translate('inactive'), 'Farbe' => -1],
+                        ['Wert' => IS_NOTCREATED, 'Name' => $this->Translate('not created'), 'Farbe' => -1],
+                        ['Wert' => 201, 'Name' => $this->Translate('restart required'), 'Farbe' => -1],
+                    ],
+                ];
+                break;
+            default:
+                $def = false;
+                break;
+        }
+        return $def;
+    }
+
+    private function ModuleVarProfileNames()
+    {
+        return [
+            'Certwarden.WebserverStatus',
+        ];
+    }
+
     private function InstallVarProfiles(bool $reInstall = false)
     {
         if ($reInstall) {
             $this->SendDebug(__FUNCTION__, 'reInstall=' . $this->bool2str($reInstall), 0);
         }
 
-        $associations = [
-            ['Wert' => IS_CREATING, 'Name' => $this->Translate('creating'), 'Farbe' => -1],
-            ['Wert' => IS_ACTIVE, 'Name' => $this->Translate('active'), 'Farbe' => -1],
-            ['Wert' => IS_DELETING, 'Name' => $this->Translate('deleting'), 'Farbe' => -1],
-            ['Wert' => IS_INACTIVE, 'Name' => $this->Translate('inactive'), 'Farbe' => -1],
-            ['Wert' => IS_NOTCREATED, 'Name' => $this->Translate('not created'), 'Farbe' => -1],
-            ['Wert' => 201, 'Name' => $this->Translate('restart required'), 'Farbe' => -1],
-        ];
-        $this->CreateVarProfile('Certwarden.WebserverStatus', VARIABLETYPE_INTEGER, '', 0, 0, 0, 1, '', $associations, $reInstall);
+        $idents = $this->ModuleVarProfileNames();
+        foreach ($idents as $ident) {
+            $def = $this->ModuleVarProfile($ident);
+            $this->CreateVarProfile($ident, $def['varType'], $def['suffix'], $def['min'], $def['max'], $def['stepSize'], $def['digits'], $def['icon'], $def['associations'], $reInstall);
+        }
+    }
+
+    // Darstellung statt Variablenprofil (aufgerufen von CommonMaintainVariable(), nur wenn Darstellungen gewählt sind)
+    private function ModuleMaintainVariable(string $ident, string $profile, bool $withAction)
+    {
+        $def = $this->ModuleVarProfile($profile);
+        if ($def == false) {
+            return null;
+        }
+        return $this->VarProfile2Presentation($def, $withAction);
     }
 }

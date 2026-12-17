@@ -4,9 +4,9 @@
 	"author": "Ch. Damsky",
 	"url": "https://github.com/demel42/IPSymconCertwarden.git",
 	"compatibility": {
-		"version": "7.0"
+		"version": "8.0"
 	},
-	"version": "1.4",
-	"build": 15,
-	"date": 1796637263
+	"version": "1.5",
+	"build": 16,
+	"date": 1797517769
 }

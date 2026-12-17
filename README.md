@@ -1,4 +1,4 @@
-[![IPS-Version](https://img.shields.io/badge/Symcon_Version-6.0+-red.svg)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/)
+[![IPS-Version](https://img.shields.io/badge/Symcon_Version-8.0+-red.svg)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/)
 ![Code](https://img.shields.io/badge/Code-PHP-blue.svg)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
@@ -30,7 +30,7 @@ Nachdem ein Zertifikat erneuert wurde, eird ein ScriptAaufgerufen, in der eine B
 
 ## 2. Voraussetzungen
 
-- IP-Symcon ab Version 6.0
+- Symcon ab Version 8.0
 - ein CertWarden-Server mit eine einstrechenden Zertifikat
 
 ## 3. Installation
@@ -69,6 +69,10 @@ es gibt keine Funktionen
 | Webserver-Instanz         | integer  |              | ID des betroffenen Webservers |
 | Skript                    | string   |              | Skript, das nach jedem Durchlauf ausgeführt wird \[_1_\]|
 | Uhrzeit                   |          | 00:00:00     | Uhrzeit der Aktualisierung |
+|                           |          |              | |
+| Darstellungen statt Variablenprofilen verwenden | boolean | \[_2_\] | ab Symcon 9.0 \[_2_\] |
+|                           |          |              | |
+| Protokollierung und Debug |          |              | Panel: _Geheimnisse im Debug anzeigen_: API-Keys erscheinen im Debug normalerweise maskiert (`***`), der private Schlüssel nur mit seiner Länge; hiermit für eine wählbare Dauer im Klartext |
 
 \[_1_\]:<br>
 
@@ -86,12 +90,19 @@ Dem Script werden zusätzliche Variablen in der üblichen Struktur *_IPS* überg
 | validTo                   | integer  | Zertifikat-Gültigkeit bis |
 | certificateChanged        | boolean  | Zertifikat wurde geändert, sonst ist das nur ein Durchlauf ohne Änderung |
 
+\[_2_\]: Darstellungen statt Variablenprofilen<br>
+Variablen erhalten statt der Variablenprofile eine Darstellung (_Webserver-Status_ als _Wertanzeige_ mit den Status-Texten), ebenso die Variablen mit Standardprofilen (`~UnixTimestamp` als _Datum/Uhrzeit_).
+Bei Darstellungen legt das Modul keine Variablenprofile an; vorhandene bleiben erhalten und lassen sich im Experten-Bereich mit „Nicht mehr benutzte Variablenprofile löschen“ entfernen (nur Profile, die keine Variable mehr verwendet; Verwendung z. B. in Skripten wird nicht geprüft).
+Voreinstellung: bei einer neu angelegten Instanz Darstellungen, bei bestehenden Instanzen weiterhin Variablenprofile. Eine eigene Darstellung bzw. ein eigenes Profil an einer Variable hat Vorrang.
+
+#### Aktionen
+
 
 
 | Bezeichnung               | Beschreibung |
 | :------------------------ | :----------- |
 | Aktualisieren             | Zertifikat holen und ggfs. aktualisieren |
-| Information               | u. a. _Geheimnisse im Debug anzeigen_: API-Keys erscheinen im Debug normalerweise maskiert (`***`), der private Schlüssel nur mit seiner Länge; hiermit für eine wählbare Dauer im Klartext |
+| Experten-Bereich          | Variablenprofile erneut einrichten bzw. nicht mehr benutzte löschen, Modul-Informationen, Ressourcenverbrauch |
 
 #### Variablen
 
@@ -103,7 +114,7 @@ Dem Script werden zusätzliche Variablen in der üblichen Struktur *_IPS* überg
 
 ### Variablenprofile
 
-Es werden folgende Variablenprofile angelegt:
+Es werden folgende Variablenprofile angelegt (nur ohne Darstellungen, s. \[_2_\]):
 * Integer<br>
 Certwarden.WebserverStatus
 

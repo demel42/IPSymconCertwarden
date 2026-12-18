@@ -1,15 +1,17 @@
 # Versions-Historie
 
-- 1.5 @ 17.12.2026 15:29
+- 1.5 @ 18.12.2026 15:00
   - Neu: optional Darstellungen statt Variablenprofilen (ab Symcon 9.0; Voreinstellung bei neuen Instanzen); bei Darstellungen werden keine Variablenprofile mehr angelegt, nicht mehr benutzte lassen sich im Experten-Bereich löschen
   - Änderung: Konfigurationsformular: Panel „Protokollierung und Debug“ (Geheimnisse unmaskiert im Debug), Modul-Informationen und Ressourcenverbrauch im Experten-Bereich, Version in der Kopfzeile
   - Änderung: Variablenprofile werden erst beim Übernehmen der Konfiguration angelegt
   - Änderung: Mindestversion Symcon 8.0
+  - Änderung: Voreinstellung „Darstellungen statt Variablenprofilen“ jetzt über `Migrate()`: bestehende Instanzen behalten beim Update verlässlich die Variablenprofile, neue Instanzen erhalten Darstellungen
   - update submodule CommonStubs
     - Darstellungen statt Variablenprofilen
     - Formular: Panel „Protokollierung und Debug“, Modul-Informationen als Dialog und auch im Debug
     - Darstellungen: negative Werte in roter Schrift (nicht bei dBm), Wertanzeige mit Abstufung der Einheit, als Dauer bzw. als Datenrate
     - Prüfung von Werten gegen die Profil-Definition auch ohne angelegtes Variablenprofil
+    - bestehende Instanzen behalten beim Update die Variablenprofile (über `Migrate()`)
 
 - 1.4 @ 07.12.2026 10:54
   - Änderung: API-Keys werden im Debug maskiert, der private Schlüssel nur noch mit seiner Länge ausgegeben; im Panel „Information“ lassen sie sich für eine begrenzte Zeit einblenden

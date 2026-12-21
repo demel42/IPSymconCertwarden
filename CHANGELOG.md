@@ -1,5 +1,15 @@
 # Versions-Historie
 
+- 2.0.1 @ 21.12.2026 13:17
+  - Änderung: Konfigurationsformular
+    - API-Keys verdeckt, mit Schaltfläche _einblenden_/_ausblenden_ lesbar (bisher im Klartext)
+    - „Modul-Informationen“ und „Ressourcenverbrauch“ jetzt im Panel „Protokollierung und Debug“
+  - update submodule CommonStubs
+    - Formular: verdecktes Feld mit _einblenden_/_ausblenden_
+    - Formular: Modul-Informationen und Ressourcenverbrauch im Panel „Protokollierung und Debug“
+    - Formular: Beschriftung „Geheimnisse wieder ausblenden“
+    - Hilfsfunktionen für den Datenfluss (von diesem Modul nicht genutzt)
+
 - 2.0 @ 19.12.2026 14:17
   - Änderung: Umstellung auf die Basisklasse `IPSModuleStrict`
     - die Statusvariablen sind schreibgeschützt, `SetValue()` aus eigenen Skripten ist nicht mehr möglich

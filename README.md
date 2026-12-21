@@ -63,10 +63,10 @@ es gibt keine Funktionen
 |                           |          |              | |
 | Zertifikat                |          |              | |
 | - Name                    | string   |              | Name des Zertifikats im Certwarden |
-| - API-Key                 | string   |              | API-Key des Zertifikats |
+| - API-Key                 | string   |              | API-Key des Zertifikats; verdeckt, mit _einblenden_ lesbar |
 | Privater Schlüssel        |          |              | |
 | - Name                    | string   |              | Name des privaten Schlüssels des Zertifikats im Certwarden |
-| - API-Key                 | string   |              | API-Key des privaten Schlüssels des Zertifikat |
+| - API-Key                 | string   |              | API-Key des privaten Schlüssels des Zertifikat; verdeckt, mit _einblenden_ lesbar |
 |                           |          |              | |
 | Webserver-Instanz         | integer  |              | ID des betroffenen Webservers |
 | Skript                    | string   |              | Skript, das nach jedem Durchlauf ausgeführt wird \[_1_\]|
@@ -74,7 +74,7 @@ es gibt keine Funktionen
 |                           |          |              | |
 | Darstellungen statt Variablenprofilen verwenden | boolean | \[_2_\] | ab Symcon 9.0 \[_2_\] |
 |                           |          |              | |
-| Protokollierung und Debug |          |              | Panel: _Geheimnisse im Debug anzeigen_: API-Keys erscheinen im Debug normalerweise maskiert (`***`), der private Schlüssel nur mit seiner Länge; hiermit für eine wählbare Dauer im Klartext |
+| Protokollierung und Debug |          |              | Panel: _Geheimnisse im Debug anzeigen_: API-Keys erscheinen im Debug normalerweise maskiert (`***`), der private Schlüssel nur mit seiner Länge; hiermit für eine wählbare Dauer im Klartext; außerdem die Schaltflächen _Modul-Informationen_ und _Ressourcenverbrauch_ |
 
 \[_1_\]:<br>
 
@@ -104,7 +104,7 @@ Voreinstellung: bei einer neu angelegten Instanz Darstellungen, bei bestehenden 
 | Bezeichnung               | Beschreibung |
 | :------------------------ | :----------- |
 | Aktualisieren             | Zertifikat holen und ggfs. aktualisieren |
-| Experten-Bereich          | Variablenprofile erneut einrichten bzw. nicht mehr benutzte löschen, Modul-Informationen, Ressourcenverbrauch |
+| Experten-Bereich          | Variablenprofile erneut einrichten bzw. nicht mehr benutzte löschen |
 
 #### Variablen
 

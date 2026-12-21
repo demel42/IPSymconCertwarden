@@ -259,17 +259,14 @@ class Certwarden extends IPSModuleStrict
                 ],
                 [
                     'type'    => 'RowLayout',
-                    'items'   => [
+                    'items'   => array_merge(
                         [
-                            'type'    => 'Label',
+                            [
+                                'type'    => 'Label',
+                            ],
                         ],
-                        [
-                            'type'    => 'ValidationTextBox',
-                            'name'    => 'cert_apikey',
-                            'caption' => 'API key',
-                            'width'   => '400px',
-                        ],
-                    ],
+                        $this->GetSecretFormItem('cert_apikey', 'API key', ['width' => '400px'])['items']
+                    ),
                 ],
                 [
                     'type'    => 'Label',
@@ -291,17 +288,14 @@ class Certwarden extends IPSModuleStrict
                 ],
                 [
                     'type'    => 'RowLayout',
-                    'items'   => [
+                    'items'   => array_merge(
                         [
-                            'type'    => 'Label',
+                            [
+                                'type'    => 'Label',
+                            ],
                         ],
-                        [
-                            'type'    => 'ValidationTextBox',
-                            'name'    => 'key_apikey',
-                            'caption' => 'API key',
-                            'width'   => '400px',
-                        ],
-                    ],
+                        $this->GetSecretFormItem('key_apikey', 'API key', ['width' => '400px'])['items']
+                    ),
                 ],
             ],
         ];
@@ -365,7 +359,6 @@ class Certwarden extends IPSModuleStrict
             'expanded'  => false,
             'items'     => [
                 $this->GetInstallVarProfilesFormItem(),
-                $this->GetInformationFormItem(),
             ],
         ];
 

@@ -1,7 +1,7 @@
 {
 	"translations": {
 		"de": {
-			"__variablenprofile__": "Certwarden.WebserverStatus",
+			"__variablenprofile: Certwarden.WebserverStatus__": "",
 			"creating": "wird erzeugt",
 			"active": "ist aktiv",
 			"deleting": "wird gelöscht",

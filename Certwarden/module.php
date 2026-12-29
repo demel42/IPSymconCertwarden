@@ -600,6 +600,10 @@ class Certwarden extends IPSModuleStrict
         $this->SendDebug(__FUNCTION__, ' => errno=' . $cerrno . ', httpcode=' . $httpcode . ', duration=' . $duration . 's', 0);
         if (strpos((string) $response, 'PRIVATE KEY') !== false && $this->GetUnmaskSecretsUntil() == 0) {
             $this->SendDebug(__FUNCTION__, '    response=(private key, ' . strlen((string) $response) . ' bytes)', 0);
+        } elseif (strpos((string) $response, '-----BEGIN CERTIFICATE-----') !== false) {
+            // die Zertifikate werden nach dem Laden ausgewertet ausgegeben, hier nur der Umfang
+            $n_certs = substr_count((string) $response, '-----BEGIN CERTIFICATE-----');
+            $this->SendDebug(__FUNCTION__, '    response=(' . $n_certs . ' certificate(s), ' . strlen((string) $response) . ' bytes)', 0);
         } else {
             $this->SendDebug(__FUNCTION__, '    response=' . $response, 0);
         }

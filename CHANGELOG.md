@@ -1,6 +1,7 @@
 # Versions-Historie
 
-- 2.0.2 @ 26.12.2026 16:01
+- 2.0.2 @ 29.12.2026 12:36
+  - Änderung: Debug – die geladenen Zertifikate werden nur noch mit Anzahl und Größe ausgegeben (die ausgewerteten Daten folgen ohnehin)
   - interne Änderungen
     - `curl_close()` entfernt (ohne Wirkung seit PHP 8.0)
     - Übersetzungsdateien: eindeutige Gliederungs-Marker (gültiges JSON)

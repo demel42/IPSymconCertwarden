@@ -1,12 +1,14 @@
 # Versions-Historie
 
-- 2.0.2 @ 29.12.2026 12:36
+- 2.0.2 @ 29.12.2026 14:56
   - Änderung: Debug – die geladenen Zertifikate werden nur noch mit Anzahl und Größe ausgegeben (die ausgewerteten Daten folgen ohnehin)
   - interne Änderungen
     - `curl_close()` entfernt (ohne Wirkung seit PHP 8.0)
     - Übersetzungsdateien: eindeutige Gliederungs-Marker (gültiges JSON)
   - update submodule CommonStubs
     - Zuordnung des WebHooks prüfbar, Listen im Formular (Referenzen, Ressourcenverbrauch) 5 bis 20 Zeilen hoch
+    - `MigrateGetVersion()`/`MigrateSetVersion()`, Konstanten `OBJECTID_INVALID`, `OBJECTID_MIN`, `OBJECTID_MAX`
+  - Änderung: Vorgabe „kein Objekt“ für die Webserver-Instanz neuer Instanzen (`OBJECTID_INVALID`)
 
 - 2.0.1 @ 21.12.2026 13:17
   - Änderung: Konfigurationsformular

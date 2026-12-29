@@ -37,7 +37,7 @@ class Certwarden extends IPSModuleStrict
         $this->RegisterPropertyString('key_name', '');
         $this->RegisterPropertyString('key_apikey', '');
 
-        $this->RegisterPropertyInteger('webserver_instID', 0);
+        $this->RegisterPropertyInteger('webserver_instID', OBJECTID_INVALID);
 
         $this->RegisterPropertyString('script', '');
 

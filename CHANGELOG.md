@@ -1,5 +1,11 @@
 # Versions-Historie
 
+- 2.0.3 @ 01.01.2027 13:35
+  - update submodule CommonStubs
+    - Übersetzung: Schaltfläche „Update abschließen“
+    - nur noch IPSModuleStrict
+    - Fix: Maskierung in Debug-Ausgaben
+
 - 2.0.2 @ 29.12.2026 14:56
   - Änderung: Debug – die geladenen Zertifikate werden nur noch mit Anzahl und Größe ausgegeben (die ausgewerteten Daten folgen ohnehin)
   - interne Änderungen
